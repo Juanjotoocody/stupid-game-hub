@@ -1,0 +1,902 @@
+import java.util.*;
+
+public class Main {
+
+    // ===== USER DATA =====
+    public static String[][] userCredentials = {
+            {"Jacob Passmore", "@Baseball15", "Admin"},
+            {"Juan Nunez", "7614", "Admin"},
+            {"Evan Wells", "22248", "User"},
+            {"Jameson Passmore", "4848", "User"},
+            {"Joshua Passmore", "0426", "User"},
+            {"Guest123", "1234", "User"}
+    };
+
+    public static Scanner sc = new Scanner(System.in);
+    public static ArrayList<String> todoList = new ArrayList<>();
+    public static ArrayList<String> notesList = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        System.out.println("Enter Username:");
+        String username = sc.nextLine();
+
+        System.out.println("Enter Password:");
+        String password = sc.nextLine();
+
+        String accountType = accountLogin(username, password);
+
+        if (accountType.equals("Admin") || accountType.equals("User")) {
+            mainMenu(accountType);
+        } else {
+            System.out.println("Error: Invalid username or password.");
+        }
+    }
+
+    // ===== LOGIN =====
+    public static String accountLogin(String user, String pass) {
+        for (int i = 0; i < userCredentials.length; i++) {
+            if (user.equals(userCredentials[i][0])) {
+                if (pass.equals(userCredentials[i][1])) {
+                    System.out.println("Hello " + userCredentials[i][2] + " " + user);
+                    return userCredentials[i][2];
+                } else {
+                    System.out.println("Wrong Password");
+                    return "";
+                }
+            }
+        }
+        System.out.println("User Not Found");
+        return "";
+    }
+
+    // ===== MAIN MENU =====
+    public static void mainMenu(String accountType) {
+        while (true) {
+            System.out.println("\n===== MAIN MENU =====");
+            System.out.println("1. Rock Paper Scissors");
+            System.out.println("2. Number Guessing");
+            System.out.println("3. Hangman");
+            System.out.println("4. Tic Tac Toe");
+            System.out.println("5. Blackjack (Safe)");
+            System.out.println("6. Slot Machine (Safe)");
+            System.out.println("7. Roulette (Safe)");
+            System.out.println("8. Dice Game (Safe)");
+            System.out.println("9. Word Scramble");
+            System.out.println("10. Trivia Quiz");
+            System.out.println("11. Coin Flip");
+            System.out.println("12. Memory Match");
+            System.out.println("13. Reaction Time Test");
+            System.out.println("14. Typing Speed Test");
+            System.out.println("15. Adventure RPG Mini-Game");
+            System.out.println("16. Calculator");
+            System.out.println("17. Temperature Converter");
+            System.out.println("18. Unit Converter");
+            System.out.println("19. Currency Converter");
+            System.out.println("20. Password Generator");
+            System.out.println("21. To-Do List");
+            System.out.println("22. Notes App");
+            System.out.println("23. Age Calculator");
+            System.out.println("24. BMI Calculator");
+            System.out.println("25. Random Number Generator");
+            System.out.println("26. Text Analyzer");
+            System.out.println("27. Morse Code Translator");
+            System.out.println("28. Encryption/Decryption Tool");
+            System.out.println("29. Stopwatch");
+            System.out.println("30. Timer");
+            if (accountType.equals("Admin")) {
+                System.out.println("31. Account Manager");
+            }
+            System.out.println("0. Exit");
+
+            int choice;
+            try {
+                choice = Integer.parseInt(sc.nextLine());
+            } catch (Exception e) {
+                System.out.println("Invalid input.");
+                continue;
+            }
+
+            if (choice == 0) {
+                System.out.println("Goodbye!");
+                break;
+            }
+
+            if (choice == 31 && accountType.equals("Admin")) {
+                accountManager();
+                continue;
+            }
+
+            runOption(choice);
+        }
+    }
+
+    public static void runOption(int choice) {
+        switch (choice) {
+            case 1 -> rockPaperScissors();
+            case 2 -> numberGuessingGame();
+            case 3 -> hangman();
+            case 4 -> ticTacToe();
+            case 5 -> blackjackSafe();
+            case 6 -> slotMachineSafe();
+            case 7 -> rouletteSafe();
+            case 8 -> diceGameSafe();
+            case 9 -> wordScramble();
+            case 10 -> triviaQuiz();
+            case 11 -> coinFlip();
+            case 12 -> memoryMatch();
+            case 13 -> reactionTimeTest();
+            case 14 -> typingSpeedTest();
+            case 15 -> rpgMiniGame();
+            case 16 -> calculator();
+            case 17 -> temperatureConverter();
+            case 18 -> unitConverter();
+            case 19 -> currencyConverter();
+            case 20 -> passwordGenerator();
+            case 21 -> todoManager();
+            case 22 -> notesApp();
+            case 23 -> ageCalculator();
+            case 24 -> bmiCalculator();
+            case 25 -> randomNumberGenerator();
+            case 26 -> textAnalyzer();
+            case 27 -> morseTranslator();
+            case 28 -> encryptionTool();
+            case 29 -> stopwatch();
+            case 30 -> timerTool();
+            default -> System.out.println("Invalid option.");
+        }
+    }
+
+    // ===== ACCOUNT MANAGER (ADMIN) =====
+    public static void accountManager() {
+        while (true) {
+            System.out.println("\n===== ACCOUNT MANAGER =====");
+            System.out.println("1. View Accounts");
+            System.out.println("2. Add Account");
+            System.out.println("3. Remove Account");
+            System.out.println("4. Change Password");
+            System.out.println("5. Change Permission");
+            System.out.println("0. Back");
+
+            int choice;
+            try {
+                choice = Integer.parseInt(sc.nextLine());
+            } catch (Exception e) {
+                System.out.println("Invalid input.");
+                continue;
+            }
+
+            if (choice == 0) break;
+
+            switch (choice) {
+                case 1 -> {
+                    System.out.println("==============================================================");
+                    System.out.printf("%-20s | %-15s | %-15s%n", "Username", "Password", "Permission");
+                    System.out.println("==============================================================");
+                    for (String[] user : userCredentials) {
+                        System.out.printf("%-20s | %-15s | %-15s%n", user[0], user[1], user[2]);
+                    }
+                    System.out.println("==============================================================");
+                }
+                case 2 -> {
+                    System.out.println("New username:");
+                    String u = sc.nextLine();
+                    System.out.println("New password:");
+                    String p = sc.nextLine();
+                    System.out.println("Permission (Admin/User):");
+                    String perm = sc.nextLine();
+                    String[][] newArr = new String[userCredentials.length + 1][3];
+                    for (int i = 0; i < userCredentials.length; i++) {
+                        newArr[i] = userCredentials[i];
+                    }
+                    newArr[userCredentials.length] = new String[]{u, p, perm};
+                    userCredentials = newArr;
+                    System.out.println("Account added.");
+                }
+                case 3 -> {
+                    System.out.println("Enter username to remove:");
+                    String u = sc.nextLine();
+                    int index = -1;
+                    for (int i = 0; i < userCredentials.length; i++) {
+                        if (userCredentials[i][0].equals(u)) {
+                            index = i;
+                            break;
+                        }
+                    }
+                    if (index == -1) {
+                        System.out.println("User not found.");
+                    } else {
+                        String[][] newArr = new String[userCredentials.length - 1][3];
+                        int j = 0;
+                        for (int i = 0; i < userCredentials.length; i++) {
+                            if (i != index) {
+                                newArr[j++] = userCredentials[i];
+                            }
+                        }
+                        userCredentials = newArr;
+                        System.out.println("Account removed.");
+                    }
+                }
+                case 4 -> {
+                    System.out.println("Enter username to change password:");
+                    String u = sc.nextLine();
+                    boolean found = false;
+                    for (int i = 0; i < userCredentials.length; i++) {
+                        if (userCredentials[i][0].equals(u)) {
+                            System.out.println("Enter new password:");
+                            String p = sc.nextLine();
+                            userCredentials[i][1] = p;
+                            System.out.println("Password updated.");
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) System.out.println("User not found.");
+                }
+                case 5 -> {
+                    System.out.println("Enter username to change permission:");
+                    String u = sc.nextLine();
+                    boolean found = false;
+                    for (int i = 0; i < userCredentials.length; i++) {
+                        if (userCredentials[i][0].equals(u)) {
+                            System.out.println("Enter new permission (Admin/User):");
+                            String perm = sc.nextLine();
+                            userCredentials[i][2] = perm;
+                            System.out.println("Permission updated.");
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) System.out.println("User not found.");
+                }
+                default -> System.out.println("Invalid option.");
+            }
+        }
+    }
+
+    // ===== GAMES =====
+
+    public static void rockPaperScissors() {
+        while (true) {
+            System.out.println("\n=== Rock Paper Scissors ===");
+            System.out.println("1. Rock");
+            System.out.println("2. Paper");
+            System.out.println("3. Scissors");
+            System.out.println("4. Exit");
+            int choice;
+            try {
+                choice = Integer.parseInt(sc.nextLine());
+            } catch (Exception e) {
+                System.out.println("Invalid.");
+                continue;
+            }
+            if (choice == 4) break;
+
+            String player = "";
+            if (choice == 1) player = "Rock";
+            else if (choice == 2) player = "Paper";
+            else if (choice == 3) player = "Scissors";
+            else {
+                System.out.println("Invalid.");
+                continue;
+            }
+
+            int rand = (int) (Math.random() * 3) + 1;
+            String comp = (rand == 1) ? "Rock" : (rand == 2) ? "Paper" : "Scissors";
+
+            System.out.println("Computer plays: " + comp);
+
+            if (player.equals(comp)) {
+                System.out.println("It's a tie!");
+            } else if (
+                    (player.equals("Rock") && comp.equals("Scissors")) ||
+                            (player.equals("Paper") && comp.equals("Rock")) ||
+                            (player.equals("Scissors") && comp.equals("Paper"))
+            ) {
+                System.out.println("You win!");
+            } else {
+                System.out.println("Computer wins!");
+            }
+        }
+    }
+
+    public static void numberGuessingGame() {
+        int number = (int) (Math.random() * 100) + 1;
+        System.out.println("\n=== Number Guessing Game ===");
+        System.out.println("Guess a number between 1 and 100!");
+        while (true) {
+            int guess;
+            try {
+                guess = Integer.parseInt(sc.nextLine());
+            } catch (Exception e) {
+                System.out.println("Invalid.");
+                continue;
+            }
+            if (guess > number) System.out.println("Too high!");
+            else if (guess < number) System.out.println("Too low!");
+            else {
+                System.out.println("Correct!");
+                break;
+            }
+        }
+    }
+
+    public static void hangman() {
+        String word = "java";
+        char[] display = {'_', '_', '_', '_'};
+        int lives = 6;
+        HashSet<Character> used = new HashSet<>();
+        System.out.println("\n=== Hangman ===");
+        while (lives > 0) {
+            System.out.println("Word: " + String.valueOf(display));
+            System.out.println("Lives: " + lives);
+            System.out.println("Guess a letter:");
+            String in = sc.nextLine();
+            if (in.length() == 0) continue;
+            char c = Character.toLowerCase(in.charAt(0));
+            if (used.contains(c)) {
+                System.out.println("Already used.");
+                continue;
+            }
+            used.add(c);
+            boolean hit = false;
+            for (int i = 0; i < word.length(); i++) {
+                if (word.charAt(i) == c) {
+                    display[i] = c;
+                    hit = true;
+                }
+            }
+            if (!hit) {
+                lives--;
+                System.out.println("Wrong!");
+            }
+            if (String.valueOf(display).equals(word)) {
+                System.out.println("You guessed it: " + word);
+                return;
+            }
+        }
+        System.out.println("You lost. The word was: " + word);
+    }
+
+    public static void ticTacToe() {
+        char[][] board = {
+                {' ', ' ', ' '},
+                {' ', ' ', ' '},
+                {' ', ' ', ' '}
+        };
+        char current = 'X';
+        System.out.println("\n=== Tic Tac Toe ===");
+        while (true) {
+            printBoard(board);
+            System.out.println("Player " + current + " enter row (1-3):");
+            int r, c;
+            try {
+                r = Integer.parseInt(sc.nextLine()) - 1;
+                System.out.println("Enter col (1-3):");
+                c = Integer.parseInt(sc.nextLine()) - 1;
+            } catch (Exception e) {
+                System.out.println("Invalid.");
+                continue;
+            }
+            if (r < 0 || r > 2 || c < 0 || c > 2 || board[r][c] != ' ') {
+                System.out.println("Invalid move.");
+                continue;
+            }
+            board[r][c] = current;
+            if (checkWin(board, current)) {
+                printBoard(board);
+                System.out.println("Player " + current + " wins!");
+                break;
+            }
+            if (isFull(board)) {
+                printBoard(board);
+                System.out.println("It's a tie.");
+                break;
+            }
+            current = (current == 'X') ? 'O' : 'X';
+        }
+    }
+
+    public static void printBoard(char[][] b) {
+        System.out.println("-------");
+        for (int i = 0; i < 3; i++) {
+            System.out.println(b[i][0] + "|" + b[i][1] + "|" + b[i][2]);
+        }
+        System.out.println("-------");
+    }
+
+    public static boolean checkWin(char[][] b, char p) {
+        for (int i = 0; i < 3; i++) {
+            if (b[i][0] == p && b[i][1] == p && b[i][2] == p) return true;
+            if (b[0][i] == p && b[1][i] == p && b[2][i] == p) return true;
+        }
+        if (b[0][0] == p && b[1][1] == p && b[2][2] == p) return true;
+        return b[0][2] == p && b[1][1] == p && b[2][0] == p;
+    }
+
+    public static boolean isFull(char[][] b) {
+        for (char[] row : b) {
+            for (char c : row) {
+                if (c == ' ') return false;
+            }
+        }
+        return true;
+    }
+
+    public static void blackjackSafe() {
+        System.out.println("\n=== Blackjack (Safe) ===");
+        Random r = new Random();
+        int player = drawCard(r) + drawCard(r);
+        int dealer = drawCard(r) + drawCard(r);
+        while (true) {
+            System.out.println("Your total: " + player);
+            System.out.println("Dealer shows: " + dealer);
+            if (player > 21) {
+                System.out.println("You bust! Dealer wins.");
+                return;
+            }
+            System.out.println("Hit or stand? (h/s)");
+            String in = sc.nextLine().toLowerCase();
+            if (in.equals("h")) {
+                player += drawCard(r);
+            } else if (in.equals("s")) {
+                break;
+            } else {
+                System.out.println("Invalid.");
+            }
+        }
+        while (dealer < 17) {
+            dealer += drawCard(r);
+        }
+        System.out.println("Final - You: " + player + " Dealer: " + dealer);
+        if (dealer > 21 || player > dealer) System.out.println("You win!");
+        else if (dealer == player) System.out.println("Push (tie).");
+        else System.out.println("Dealer wins.");
+    }
+
+    public static int drawCard(Random r) {
+        int v = r.nextInt(13) + 1;
+        return Math.min(v, 10);
+    }
+
+    public static void slotMachineSafe() {
+        System.out.println("\n=== Slot Machine (Safe) ===");
+        String[] symbols = {"🍒", "⭐", "7", "🍋", "🔔"};
+        Random r = new Random();
+        String s1 = symbols[r.nextInt(symbols.length)];
+        String s2 = symbols[r.nextInt(symbols.length)];
+        String s3 = symbols[r.nextInt(symbols.length)];
+        System.out.println("Spinning...");
+        System.out.println(s1 + " | " + s2 + " | " + s3);
+        if (s1.equals(s2) && s2.equals(s3)) System.out.println("Triple! Nice spin.");
+        else if (s1.equals(s2) || s2.equals(s3) || s1.equals(s3)) System.out.println("Two of a kind!");
+        else System.out.println("No match, try again.");
+    }
+
+    public static void rouletteSafe() {
+        System.out.println("\n=== Roulette (Safe) ===");
+        Random r = new Random();
+        int num = r.nextInt(37); // 0-36
+        String color;
+        if (num == 0) color = "Green";
+        else if (num % 2 == 0) color = "Black";
+        else color = "Red";
+        System.out.println("Ball lands on: " + num + " (" + color + ")");
+    }
+
+    public static void diceGameSafe() {
+        System.out.println("\n=== Dice Game (Safe) ===");
+        Random r = new Random();
+        int d1 = r.nextInt(6) + 1;
+        int d2 = r.nextInt(6) + 1;
+        int total = d1 + d2;
+        System.out.println("You rolled: " + d1 + " and " + d2 + " (Total: " + total + ")");
+        if (total >= 10) System.out.println("High roll! You win.");
+        else if (total <= 4) System.out.println("Low roll! You lose.");
+        else System.out.println("Neutral roll.");
+    }
+
+    public static void wordScramble() {
+        System.out.println("\n=== Word Scramble ===");
+        String[] words = {"computer", "java", "school", "keyboard"};
+        String word = words[(int) (Math.random() * words.length)];
+        List<Character> chars = new ArrayList<>();
+        for (char c : word.toCharArray()) chars.add(c);
+        Collections.shuffle(chars);
+        StringBuilder sb = new StringBuilder();
+        for (char c : chars) sb.append(c);
+        System.out.println("Scrambled word: " + sb);
+        System.out.println("Your guess:");
+        String guess = sc.nextLine();
+        if (guess.equalsIgnoreCase(word)) System.out.println("Correct!");
+        else System.out.println("Wrong. The word was: " + word);
+    }
+
+    public static void triviaQuiz() {
+        System.out.println("\n=== Trivia Quiz ===");
+        System.out.println("Q1: What is the capital of France?");
+        System.out.println("a) Berlin  b) Paris  c) Rome");
+        String ans = sc.nextLine().toLowerCase();
+        if (ans.equals("b") || ans.contains("paris")) System.out.println("Correct!");
+        else System.out.println("Wrong. It's Paris.");
+    }
+
+    public static void coinFlip() {
+        System.out.println("\n=== Coin Flip ===");
+        String result = Math.random() < 0.5 ? "Heads" : "Tails";
+        System.out.println("Result: " + result);
+    }
+
+    public static void memoryMatch() {
+        System.out.println("\n=== Memory Match (Simple) ===");
+        int[] cards = {1, 1, 2, 2};
+        List<Integer> list = new ArrayList<>();
+        for (int c : cards) list.add(c);
+        Collections.shuffle(list);
+        boolean[] revealed = {false, false, false, false};
+        int matches = 0;
+        while (matches < 2) {
+            System.out.println("Cards:");
+            for (int i = 0; i < 4; i++) {
+                if (revealed[i]) System.out.print("[" + list.get(i) + "] ");
+                else System.out.print("[*] ");
+            }
+            System.out.println("\nPick first card (1-4):");
+            int a = Integer.parseInt(sc.nextLine()) - 1;
+            System.out.println("Pick second card (1-4):");
+            int b = Integer.parseInt(sc.nextLine()) - 1;
+            if (a == b || a < 0 || a > 3 || b < 0 || b > 3) {
+                System.out.println("Invalid picks.");
+                continue;
+            }
+            System.out.println("You revealed: " + list.get(a) + " and " + list.get(b));
+            if (list.get(a).equals(list.get(b))) {
+                System.out.println("Match!");
+                revealed[a] = revealed[b] = true;
+                matches++;
+            } else {
+                System.out.println("Not a match.");
+            }
+        }
+        System.out.println("You found all pairs!");
+    }
+
+    public static void reactionTimeTest() {
+        System.out.println("\n=== Reaction Time Test ===");
+        System.out.println("Press ENTER to start...");
+        sc.nextLine();
+        System.out.println("Wait for GO...");
+        try {
+            Thread.sleep((int) (Math.random() * 3000) + 1000);
+        } catch (InterruptedException ignored) {}
+        System.out.println("GO! Press ENTER!");
+        long start = System.currentTimeMillis();
+        sc.nextLine();
+        long end = System.currentTimeMillis();
+        System.out.println("Your reaction time: " + (end - start) + " ms");
+    }
+
+    public static void typingSpeedTest() {
+        System.out.println("\n=== Typing Speed Test ===");
+        String text = "The quick brown fox jumps over the lazy dog.";
+        System.out.println("Type this sentence exactly:");
+        System.out.println(text);
+        System.out.println("Press ENTER when ready...");
+        sc.nextLine();
+        long start = System.currentTimeMillis();
+        String typed = sc.nextLine();
+        long end = System.currentTimeMillis();
+        long time = end - start;
+        int chars = typed.length();
+        double cps = chars / (time / 1000.0);
+        System.out.printf("You typed %d characters in %.2f seconds (%.2f chars/sec)%n",
+                chars, time / 1000.0, cps);
+        if (typed.equals(text)) System.out.println("Perfect match!");
+        else System.out.println("Text did not match exactly.");
+    }
+
+    public static void rpgMiniGame() {
+        System.out.println("\n=== RPG Mini-Game ===");
+        int playerHP = 30;
+        int enemyHP = 25;
+        Random r = new Random();
+        while (playerHP > 0 && enemyHP > 0) {
+            System.out.println("Your HP: " + playerHP + " | Enemy HP: " + enemyHP);
+            System.out.println("1. Attack  2. Heal");
+            String in = sc.nextLine();
+            if (in.equals("1")) {
+                int dmg = r.nextInt(8) + 3;
+                enemyHP -= dmg;
+                System.out.println("You hit for " + dmg);
+            } else if (in.equals("2")) {
+                int heal = r.nextInt(6) + 3;
+                playerHP += heal;
+                System.out.println("You heal " + heal);
+            } else {
+                System.out.println("You hesitate...");
+            }
+            if (enemyHP <= 0) break;
+            int enemyDmg = r.nextInt(7) + 2;
+            playerHP -= enemyDmg;
+            System.out.println("Enemy hits you for " + enemyDmg);
+        }
+        if (playerHP > 0) System.out.println("You defeated the enemy!");
+        else System.out.println("You were defeated...");
+    }
+
+    // ===== TOOLS =====
+
+    public static void calculator() {
+        System.out.println("\n=== Calculator ===");
+        System.out.println("1. Addition");
+        System.out.println("2. Subtraction");
+        System.out.println("3. Multiplication");
+        System.out.println("4. Division");
+        int option;
+        try {
+            option = Integer.parseInt(sc.nextLine());
+        } catch (Exception e) {
+            System.out.println("Invalid.");
+            return;
+        }
+        System.out.println("First number:");
+        double a = Double.parseDouble(sc.nextLine());
+        System.out.println("Second number:");
+        double b = Double.parseDouble(sc.nextLine());
+        switch (option) {
+            case 1 -> System.out.println("Result: " + (a + b));
+            case 2 -> System.out.println("Result: " + (a - b));
+            case 3 -> System.out.println("Result: " + (a * b));
+            case 4 -> {
+                if (b == 0) System.out.println("Error: Cannot divide by zero.");
+                else System.out.println("Result: " + (a / b));
+            }
+            default -> System.out.println("Invalid option.");
+        }
+    }
+
+    public static void temperatureConverter() {
+        System.out.println("\n=== Temperature Converter ===");
+        System.out.println("1. Celsius → Fahrenheit");
+        System.out.println("2. Fahrenheit → Celsius");
+        int option = Integer.parseInt(sc.nextLine());
+        System.out.println("Enter temperature:");
+        double temp = Double.parseDouble(sc.nextLine());
+        if (option == 1) {
+            System.out.println("Result: " + (temp * 9 / 5 + 32) + " °F");
+        } else if (option == 2) {
+            System.out.println("Result: " + ((temp - 32) * 5 / 9) + " °C");
+        } else {
+            System.out.println("Invalid.");
+        }
+    }
+
+    public static void unitConverter() {
+        System.out.println("\n=== Unit Converter ===");
+        System.out.println("1. Meters → Feet");
+        System.out.println("2. Feet → Meters");
+        System.out.println("3. Kilograms → Pounds");
+        System.out.println("4. Pounds → Kilograms");
+        int option = Integer.parseInt(sc.nextLine());
+        System.out.println("Enter value:");
+        double v = Double.parseDouble(sc.nextLine());
+        switch (option) {
+            case 1 -> System.out.println("Result: " + (v * 3.28084) + " ft");
+            case 2 -> System.out.println("Result: " + (v / 3.28084) + " m");
+            case 3 -> System.out.println("Result: " + (v * 2.20462) + " lb");
+            case 4 -> System.out.println("Result: " + (v / 2.20462) + " kg");
+            default -> System.out.println("Invalid.");
+        }
+    }
+
+    public static void currencyConverter() {
+        System.out.println("\n=== Currency Converter (Fixed Rates) ===");
+        System.out.println("1. USD → CAD");
+        System.out.println("2. CAD → USD");
+        int option = Integer.parseInt(sc.nextLine());
+        System.out.println("Enter amount:");
+        double amt = Double.parseDouble(sc.nextLine());
+        double rate = 1.35; // example
+        if (option == 1) System.out.println("Result: " + (amt * rate) + " CAD");
+        else if (option == 2) System.out.println("Result: " + (amt / rate) + " USD");
+        else System.out.println("Invalid.");
+    }
+
+    public static void passwordGenerator() {
+        System.out.println("\n=== Password Generator ===");
+        System.out.println("Password length:");
+        int length = Integer.parseInt(sc.nextLine());
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+        StringBuilder pass = new StringBuilder();
+        Random r = new Random();
+        for (int i = 0; i < length; i++) {
+            pass.append(chars.charAt(r.nextInt(chars.length())));
+        }
+        System.out.println("Generated Password: " + pass);
+    }
+
+    public static void todoManager() {
+        while (true) {
+            System.out.println("\n=== To-Do List ===");
+            System.out.println("1. Add Task");
+            System.out.println("2. View Tasks");
+            System.out.println("3. Remove Task");
+            System.out.println("0. Back");
+            int option = Integer.parseInt(sc.nextLine());
+            if (option == 0) break;
+            switch (option) {
+                case 1 -> {
+                    System.out.println("Enter task:");
+                    String task = sc.nextLine();
+                    todoList.add(task);
+                    System.out.println("Added.");
+                }
+                case 2 -> {
+                    System.out.println("=== Tasks ===");
+                    for (int i = 0; i < todoList.size(); i++) {
+                        System.out.println((i + 1) + ". " + todoList.get(i));
+                    }
+                }
+                case 3 -> {
+                    System.out.println("Enter task number to remove:");
+                    int idx = Integer.parseInt(sc.nextLine()) - 1;
+                    if (idx >= 0 && idx < todoList.size()) {
+                        todoList.remove(idx);
+                        System.out.println("Removed.");
+                    } else System.out.println("Invalid.");
+                }
+                default -> System.out.println("Invalid.");
+            }
+        }
+    }
+
+    public static void notesApp() {
+        while (true) {
+            System.out.println("\n=== Notes App ===");
+            System.out.println("1. Add Note");
+            System.out.println("2. View Notes");
+            System.out.println("3. Delete Note");
+            System.out.println("0. Back");
+            int option = Integer.parseInt(sc.nextLine());
+            if (option == 0) break;
+            switch (option) {
+                case 1 -> {
+                    System.out.println("Enter note:");
+                    String note = sc.nextLine();
+                    notesList.add(note);
+                    System.out.println("Note added.");
+                }
+                case 2 -> {
+                    System.out.println("=== Notes ===");
+                    for (int i = 0; i < notesList.size(); i++) {
+                        System.out.println((i + 1) + ". " + notesList.get(i));
+                    }
+                }
+                case 3 -> {
+                    System.out.println("Enter note number to delete:");
+                    int idx = Integer.parseInt(sc.nextLine()) - 1;
+                    if (idx >= 0 && idx < notesList.size()) {
+                        notesList.remove(idx);
+                        System.out.println("Deleted.");
+                    } else System.out.println("Invalid.");
+                }
+                default -> System.out.println("Invalid.");
+            }
+        }
+    }
+
+    public static void ageCalculator() {
+        System.out.println("\n=== Age Calculator ===");
+        System.out.println("Enter birth year:");
+        int year = Integer.parseInt(sc.nextLine());
+        Calendar cal = Calendar.getInstance();
+        int currentYear = cal.get(Calendar.YEAR);
+        System.out.println("You are about " + (currentYear - year) + " years old.");
+    }
+
+    public static void bmiCalculator() {
+        System.out.println("\n=== BMI Calculator ===");
+        System.out.println("Enter weight in kg:");
+        double kg = Double.parseDouble(sc.nextLine());
+        System.out.println("Enter height in meters:");
+        double m = Double.parseDouble(sc.nextLine());
+        double bmi = kg / (m * m);
+        System.out.printf("Your BMI: %.2f%n", bmi);
+    }
+
+    public static void randomNumberGenerator() {
+        System.out.println("\n=== Random Number Generator ===");
+        System.out.println("Enter min:");
+        int min = Integer.parseInt(sc.nextLine());
+        System.out.println("Enter max:");
+        int max = Integer.parseInt(sc.nextLine());
+        if (min > max) {
+            System.out.println("Invalid range.");
+            return;
+        }
+        int num = (int) (Math.random() * (max - min + 1)) + min;
+        System.out.println("Random number: " + num);
+    }
+
+    public static void textAnalyzer() {
+        System.out.println("\n=== Text Analyzer ===");
+        System.out.println("Enter text:");
+        String text = sc.nextLine();
+        int chars = text.length();
+        String[] words = text.trim().isEmpty() ? new String[0] : text.trim().split("\\s+");
+        System.out.println("Characters: " + chars);
+        System.out.println("Words: " + words.length);
+    }
+
+    public static void morseTranslator() {
+        System.out.println("\n=== Morse Code Translator (A-Z, 0-9) ===");
+        System.out.println("Enter text (letters/numbers):");
+        String text = sc.nextLine().toUpperCase();
+        Map<Character, String> morse = new HashMap<>();
+        morse.put('A', ".-"); morse.put('B', "-..."); morse.put('C', "-.-.");
+        morse.put('D', "-.."); morse.put('E', "."); morse.put('F', "..-.");
+        morse.put('G', "--."); morse.put('H', "...."); morse.put('I', "..");
+        morse.put('J', ".---"); morse.put('K', "-.-"); morse.put('L', ".-..");
+        morse.put('M', "--"); morse.put('N', "-."); morse.put('O', "---");
+        morse.put('P', ".--."); morse.put('Q', "--.-"); morse.put('R', ".-.");
+        morse.put('S', "..."); morse.put('T', "-"); morse.put('U', "..-");
+        morse.put('V', "...-"); morse.put('W', ".--"); morse.put('X', "-..-");
+        morse.put('Y', "-.--"); morse.put('Z', "--..");
+        morse.put('0', "-----"); morse.put('1', ".----"); morse.put('2', "..---");
+        morse.put('3', "...--"); morse.put('4', "....-"); morse.put('5', ".....");
+        morse.put('6', "-...."); morse.put('7', "--..."); morse.put('8', "---..");
+        morse.put('9', "----.");
+        StringBuilder sb = new StringBuilder();
+        for (char c : text.toCharArray()) {
+            if (c == ' ') sb.append(" / ");
+            else if (morse.containsKey(c)) sb.append(morse.get(c)).append(" ");
+        }
+        System.out.println("Morse: " + sb);
+    }
+
+    public static void encryptionTool() {
+        System.out.println("\n=== Encryption/Decryption (Caesar Shift) ===");
+        System.out.println("1. Encrypt");
+        System.out.println("2. Decrypt");
+        int option = Integer.parseInt(sc.nextLine());
+        System.out.println("Enter text:");
+        String text = sc.nextLine();
+        System.out.println("Enter shift (number):");
+        int shift = Integer.parseInt(sc.nextLine());
+        if (option == 2) shift = -shift;
+        StringBuilder sb = new StringBuilder();
+        for (char c : text.toCharArray()) {
+            if (Character.isLetter(c)) {
+                char base = Character.isUpperCase(c) ? 'A' : 'a';
+                int offset = (c - base + shift) % 26;
+                if (offset < 0) offset += 26;
+                sb.append((char) (base + offset));
+            } else {
+                sb.append(c);
+            }
+        }
+        System.out.println("Result: " + sb);
+    }
+
+    public static void stopwatch() {
+        System.out.println("\n=== Stopwatch ===");
+        System.out.println("Press ENTER to start...");
+        sc.nextLine();
+        long start = System.currentTimeMillis();
+        System.out.println("Press ENTER to stop...");
+        sc.nextLine();
+        long end = System.currentTimeMillis();
+        System.out.println("Elapsed: " + (end - start) / 1000.0 + " seconds");
+    }
+
+    public static void timerTool() {
+        System.out.println("\n=== Timer ===");
+        System.out.println("Enter seconds:");
+        int sec = Integer.parseInt(sc.nextLine());
+        System.out.println("Timer started for " + sec + " seconds...");
+        try {
+            Thread.sleep(sec * 1000L);
+        } catch (InterruptedException ignored) {}
+        System.out.println("Time's up!");
+    }
+}
